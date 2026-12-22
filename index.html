@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>定制你的料理胃 · 24 菜系路线攻略</title>
+<style>
+  :root{--bg:#f7f3ea;--panel:#fffdf9;--panel2:#fff7ef;--line:#e6ddd0;--text:#1f2937;--muted:#6b7280;--accent:#e8603c;--accent2:#b7791f;--mint:#2f855a;--shadow:0 16px 44px rgba(80,60,40,.09)}
+  *{box-sizing:border-box}html{scroll-behavior:smooth}
+  body{margin:0;background:radial-gradient(1100px 650px at 12% -8%,#fff7e8 0%,transparent 55%),radial-gradient(900px 600px at 92% 0%,#ffece4 0%,transparent 50%),var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;line-height:1.65;-webkit-text-size-adjust:100%}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.022;z-index:99;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  a{color:inherit;text-decoration:none}.wrap{max-width:1280px;margin:0 auto;padding:0 26px}
+  .topbar{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(247,243,234,.88);border-bottom:1px solid var(--line)}
+  .topbar .wrap{height:62px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.14em;font-size:13px}.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px rgba(232,96,60,.55)}
+  .nav{display:flex;gap:22px;font-size:13px;color:var(--muted)}.nav a:hover{color:var(--accent)}
+  .hero{padding:66px 0 36px}.kicker{font-size:12px;letter-spacing:.3em;color:var(--accent2);margin-bottom:16px}
+  .hero h1{font-size:clamp(36px,5.6vw,70px);line-height:1.06;margin:0 0 18px;font-weight:900;letter-spacing:-.03em}
+  .hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--accent),#d99a2b);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{max-width:820px;color:var(--muted);font-size:16px;margin:0 0 28px}
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:26px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:0 6px 18px rgba(80,60,40,.045)}.stat b{display:block;font-size:28px;line-height:1.1;color:#2b3440}.stat span{font-size:11px;color:var(--muted);letter-spacing:.08em}.stat.hot b{color:var(--accent)}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:11px 18px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer;transition:.2s;box-shadow:0 3px 10px rgba(80,60,40,.05)}
+  .btn:hover{transform:translateY(-2px);border-color:var(--accent)}.btn.primary{background:linear-gradient(100deg,var(--accent),#f08a62);border-color:transparent;color:#fff;box-shadow:0 8px 20px rgba(232,96,60,.28)}
+  .btn.on{border-color:var(--accent2);color:var(--accent2);background:#fff8ea;box-shadow:inset 0 0 0 1px rgba(183,121,31,.18)}
+  .panel{margin:22px 0 38px;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--shadow)}
+  .panel-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:20px;flex-wrap:wrap}
+  .panel-head .num{font-size:11px;color:var(--accent2);letter-spacing:.28em;margin-bottom:6px}.panel-head h2{font-size:25px;margin:0}.panel-head p{margin:6px 0 0;color:var(--muted);font-size:13px;max-width:680px}
+  .picker{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fbf8f2;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:12px}
+  .picker select{background:#fff;color:var(--text);border:1px solid #d8cdbd;border-radius:9px;padding:9px 12px;font-size:13px;min-width:180px;outline:none}
+  .picker select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(232,96,60,.12)}
+  .picker .now{font-family:ui-monospace,monospace;font-size:13px;color:var(--accent2);letter-spacing:.12em;font-weight:700}.picker .meta{font-size:12px;color:var(--muted)}.picker .meta b{color:var(--text)}
+  .viewbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.viewbar .btn{padding:8px 14px;font-size:12px}
+  .pixi-host{position:relative;width:100%;height:660px;border-radius:18px;border:1px solid var(--line);overflow:hidden;background:linear-gradient(rgba(31,41,55,.045) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(31,41,55,.045) 1px,transparent 1px) 0 0/40px 40px,#fbf8f2;cursor:grab}
+  .pixi-host:active{cursor:grabbing}.pixi-host canvas{display:block;width:100%;height:100%;touch-action:none}
+  .host-tip{position:absolute;left:14px;bottom:12px;color:var(--muted);font-size:11px;background:rgba(255,253,249,.9);border:1px solid var(--line);padding:5px 10px;border-radius:8px;pointer-events:none}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--muted)}.legend b{color:var(--text)}
+  #tip{position:fixed;z-index:200;pointer-events:none;max-width:290px;background:#fffdf9;border:1px solid var(--accent);border-radius:12px;padding:11px 14px;font-size:13px;color:var(--text);box-shadow:var(--shadow);opacity:0;transform:translateY(6px);transition:.15s}#tip.show{opacity:1;transform:translateY(0)}#tip .t{color:var(--accent);font-weight:800;margin-bottom:3px}
+  .result-grid{display:grid;grid-template-columns:350px 1fr;gap:26px;align-items:start}.radar-box{background:#fbf8f2;border:1px solid var(--line);border-radius:18px;padding:12px}.radar-box svg{width:100%;height:auto;display:block}
+  .radar-legend{display:flex;gap:16px;justify-content:center;font-size:11px;color:var(--muted);margin-top:2px}.swatch{display:inline-block;width:16px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+  .trait-list{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:14px}.trait{font-size:11.5px;color:var(--muted)}.trait b{color:var(--text);float:right;font-variant-numeric:tabular-nums}.bar{height:5px;background:#ece5da;border-radius:4px;margin-top:5px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+  .top5{display:grid;gap:9px}.rank{display:grid;grid-template-columns:40px 1fr;align-items:center;gap:10px;background:#fbf8f2;border:1px solid var(--line);border-radius:11px;padding:10px 13px}.rank .no{font-family:ui-monospace,monospace;color:var(--accent2);font-weight:800}.rank .nm{font-weight:700;font-size:13px}.rank .nm small{display:block;color:var(--muted);font-weight:400;font-size:10.5px}.rank.first{border-color:var(--accent);background:linear-gradient(90deg,rgba(232,96,60,.1),rgba(232,96,60,.015))}
+  .callout{margin-top:14px;border-left:3px solid var(--accent2);background:rgba(183,121,31,.07);padding:11px 14px;border-radius:0 11px 11px 0;font-size:12.5px;color:#4b5563}
+  .table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:16px;-webkit-overflow-scrolling:touch}table{width:100%;border-collapse:collapse;min-width:980px;font-size:12px}th{text-align:left;color:var(--muted);font-weight:600;background:#f5efe5;position:sticky;top:0;padding:11px 13px;font-size:10.5px;letter-spacing:.04em}td{padding:9px 13px;border-top:1px solid rgba(31,41,55,.06)}tbody tr{cursor:pointer}tbody tr:hover td{background:rgba(31,41,55,.025)}tbody tr.active td{background:rgba(232,96,60,.075)}
+  .cname{font-weight:800;white-space:nowrap}.region{color:var(--muted);font-size:11px;white-space:nowrap}.code-cell{font-family:ui-monospace,monospace;color:var(--accent2);letter-spacing:.08em;font-size:11.5px;white-space:nowrap}.mini{display:flex;gap:3px;align-items:flex-end;height:20px}.mini i{width:8px;background:#c9c1b4;border-radius:2px 2px 0 0;display:block}.foods{color:var(--muted);font-size:11px}.cnt{color:var(--muted);font-variant-numeric:tabular-nums;font-size:11px;white-space:nowrap}
+  footer{color:var(--muted);font-size:11.5px;padding:8px 0 50px;text-align:center}footer a{color:var(--accent2)}
+  @media(max-width:900px){.result-grid{grid-template-columns:1fr}.nav{display:none}.panel{padding:18px}.pixi-host{height:540px}}
+  @media(max-width:640px){
+    .wrap{padding:0 14px}
+    .topbar .wrap{height:54px}.brand{font-size:11px;letter-spacing:.07em;gap:8px}
+    .hero{padding:40px 0 24px}.kicker{font-size:10px;letter-spacing:.22em;margin-bottom:12px}
+    .hero h1{font-size:clamp(30px,10.5vw,44px);margin-bottom:14px}.hero p.lead{font-size:13.5px;margin-bottom:20px;line-height:1.7}
+    .stats{grid-template-columns:1fr;gap:8px;margin-bottom:18px}.stat{padding:11px 14px;display:flex;align-items:baseline;justify-content:space-between}.stat b{font-size:21px}.stat span{font-size:10px}
+    .hero-actions{gap:7px}.btn{padding:9px 13px;font-size:12px}.hero-actions .btn{flex:1 1 auto;text-align:center}
+    .panel{padding:14px;border-radius:18px;margin:14px 0 24px}.panel-head{margin-bottom:14px}.panel-head h2{font-size:20px}.panel-head p{font-size:12px;line-height:1.6}
+    .picker{padding:8px;gap:7px;border-radius:12px}.picker select{flex:1 1 100%;min-width:0;font-size:13px;padding:10px}.picker .now{font-size:12px}.picker .meta{font-size:11px}
+    .viewbar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.viewbar .btn{padding:8px 4px;font-size:11px;text-align:center;box-shadow:none}
+    .pixi-host{height:430px;border-radius:14px}.host-tip{left:8px;bottom:8px;font-size:10px;padding:4px 8px}
+    .legend{font-size:10.5px;gap:8px 12px;line-height:1.7}
+    .result-grid{gap:16px}.radar-box{padding:8px}.trait-list{gap:8px}.rank{padding:9px 11px}
+    .callout{font-size:12px;padding:10px 12px}
+    .table-scroll{border-radius:12px}table{min-width:860px;font-size:11px}th,td{padding:8px 10px}
+    #tip{max-width:250px;font-size:12px}
+  }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><div class="brand"><span class="dot"></span>定制你的料理胃 / 24-ROUTE ATLAS</div><nav class="nav"><a href="#flow">路线画布</a><a href="#result">结果画像</a><a href="#routes">24 路线总表</a></nav></div></div>
+<main class="wrap">
+  <section class="hero">
+    <div class="kicker">CHEAT SHEET · 料理胃定制</div>
+    <h1>定制你的<br/><em>料理胃</em></h1>
+    <p class="lead">把它当作另一个站的作弊码：用 <b>PixiJS</b> 把 24 条路线一次性画在同一张画布上，264 条路线段与 176 条分叉同时流动，随后镜头自动缩放聚焦到当前菜系。可滚轮缩放、拖拽平移，也可切换单条聚焦或轮播。</p>
+    <div class="stats">
+      <div class="stat"><b>24</b><span>CUISINES / 菜系</span></div>
+      <div class="stat"><b>4<sup>12</sup></b><span>COMBINATIONS / 组合</span></div>
+      <div class="stat"><b>264</b><span>ROUTE SEGMENTS / 路线段</span></div>
+    </div>
+    <div class="hero-actions">
+      <button class="btn primary on" id="allBtn">✳ 全部齐放</button>
+      <button class="btn" id="singleBtn">◎ 单条聚焦</button>
+      <button class="btn" id="cycleBtn">⟳ 轮播 24 条</button>
+      <a class="btn" href="#routes">查看路线总表</a>
+    </div>
+  </section>
+
+  <section class="panel" id="flow">
+    <div class="panel-head"><div><div class="num">01 / CANVAS FLOW</div><h2>交织路线画布</h2><p>默认「全部齐放」：24 条路线同时流动，几秒后镜头自动缩放到当前菜系。滚轮缩放、拖拽平移；悬停节点看选项原文。</p></div></div>
+    <div class="picker">
+      <select id="cuisineSelect"></select><span class="now" id="routeCode">DDBBDBDDAAAB</span>
+      <span class="meta">本命组合 <b id="routeCount">926,583</b> 种</span>
+    </div>
+    <div class="viewbar">
+      <button class="btn" id="focusBtn">⌖ 聚焦当前</button>
+      <button class="btn" id="resetBtn">⤢ 重置全景</button>
+      <button class="btn" id="replayBtn">▶ 重播动画</button>
+    </div>
+    <div class="pixi-host" id="pixiHost"><div class="host-tip">拖拽平移 · 滚轮/按钮缩放 · 悬停节点</div></div>
+    <div class="legend"><span><b>当前菜系：</b><span id="legendName">巴西料理</span></span><span><b>彩线：</b>24 条菜系路线</span><span><b>粗橙线：</b>当前路线</span><span><b>光点：</b>流动粒子</span></div>
+  </section>
+
+  <section class="panel" id="result">
+    <div class="panel-head"><div><div class="num">03 / RESULT</div><h2>当前路线的结果画像</h2><p>雷达图对比路线画像与当前菜系目标；TOP 5 与人格标签按原站公式实时复算。</p></div></div>
+    <div class="result-grid">
+      <div><div class="radar-box"><svg id="radar" viewBox="0 0 360 360"></svg><div class="radar-legend"><span><i class="swatch" style="background:var(--accent)"></i>路线画像</span><span><i class="swatch" style="background:var(--accent2)"></i><span id="radarTarget">巴西料理</span></span></div></div><div class="trait-list" id="traitList"></div></div>
+      <div><div class="top5" id="top5"></div><div class="callout" id="callout2" style="border-color:var(--mint);background:rgba(121,214,173,.06)"></div></div>
+    </div>
+  </section>
+
+  <section class="panel" id="routes">
+    <div class="panel-head"><div><div class="num">04 / ALL 24 ROUTES</div><h2>24 种菜系 · 最佳路线总表</h2><p>点击任意一行即可切换画布焦点与全部高亮。「本命组合数」指该菜系成为站点本命的答题组合总量。</p></div></div>
+    <div class="table-scroll"><table><thead><tr><th>菜系</th><th>地区</th><th>最佳路线</th><th>本命组合数</th><th>六维画像</th><th>代表食物</th></tr></thead><tbody id="routeBody"></tbody></table></div>
+  </section>
+  <footer>数据来源：<a href="https://44bf4fa3.pinme.dev/" target="_blank" rel="noreferrer">Food Soul · 你的美食灵魂</a> · 计分与枚举结果基于页面公开脚本复算 · 画布由 PixiJS 8.22.0 驱动</footer>
+</main>
+<div id="tip"></div>
+<script src="./pixi.min.js"></script>
+<script>if(!window.PIXI){document.write('<script src="https://cdn.bootcdn.net/ajax/libs/pixi.js/8.22.0/pixi.min.js"><\/script>');}</script>
+<script>
+const DATA={
+questions:[
+{id:"q1",title:"结束了一天忙碌的工作，你最希望用什么方式犒劳自己？",options:[{id:"a",text:"找一家熟悉的小店，安静地吃一顿舒服的饭。"},{id:"b",text:"约上朋友，去热闹的餐厅点满一桌菜。"},{id:"c",text:"尝试一家从未去过的新餐厅，看看有什么惊喜。"},{id:"d",text:"在家慢慢准备一顿丰盛的晚餐。"}]},
+{id:"q2",title:"如果一顿饭只能选择一种主要风味，你会选择？",options:[{id:"a",text:"辛辣刺激，越吃越过瘾。"},{id:"b",text:"酸甜交织，清爽又有层次。"},{id:"c",text:"咸香浓郁，味道扎实。"},{id:"d",text:"清淡鲜美，能够品尝食材本身的味道。"}]},
+{id:"q3",title:"你认为一顿完美的晚餐最重要的是什么？",options:[{id:"a",text:"食材足够新鲜，味道自然。"},{id:"b",text:"调味丰富，每一口都有不同层次。"},{id:"c",text:"烹饪精致，细节和摆盘都很讲究。"},{id:"d",text:"份量充足，吃完之后非常满足。"}]},
+{id:"q4",title:"如果接下来一个月都只能选择一种主食，你更愿意选择？",options:[{id:"a",text:"米饭，各种配菜都能搭配。"},{id:"b",text:"面条，喜欢不同汤底和酱汁。"},{id:"c",text:"面包，简单搭配也很满足。"},{id:"d",text:"土豆、玉米或其他根茎类主食。"}]},
+{id:"q5",title:"朋友带你去一家陌生餐厅，菜单上有很多从未见过的食物，你会？",options:[{id:"a",text:"直接点最陌生的东西，想尝试新体验。"},{id:"b",text:"先看看大家推荐什么，再决定。"},{id:"c",text:"找自己熟悉的食材，但尝试不同做法。"},{id:"d",text:"认真研究菜单，选择看起来最精致的料理。"}]},
+{id:"q6",title:"以下哪种烹饪方式最容易让你产生食欲？",options:[{id:"a",text:"炭火烤制，带着明显的烟熏香气。"},{id:"b",text:"长时间炖煮，食材充分吸收汤汁。"},{id:"c",text:"高温煎炸，外脆内嫩。"},{id:"d",text:"蒸制或轻烹调，保留食材原味。"}]},
+{id:"q7",title:"如果去一个陌生国家旅行，你最想体验哪种饮食活动？",options:[{id:"a",text:"走进当地市场，品尝各种街头小吃。"},{id:"b",text:"找一家当地家庭经营的小餐馆。"},{id:"c",text:"预约一家有代表性的高级餐厅。"},{id:"d",text:"参加当地人的家庭聚餐或传统节庆宴席。"}]},
+{id:"q8",title:"对于味道比较强烈的香料，你的态度是？",options:[{id:"a",text:"非常喜欢，越丰富越好。"},{id:"b",text:"可以接受，但希望各种味道保持平衡。"},{id:"c",text:"偶尔尝试，不希望掩盖食材本身的味道。"},{id:"d",text:"更喜欢简单、熟悉、容易接受的调味。"}]},
+{id:"q9",title:"在以下四种用餐体验中，你最喜欢哪一种？",options:[{id:"a",text:"大家围坐在一起，共享一桌丰富的食物。"},{id:"b",text:"每道菜单独呈现，慢慢品尝。"},{id:"c",text:"一个人也能轻松享受的一份完整套餐。"},{id:"d",text:"随时随地买到好吃的街头食物。"}]},
+{id:"q10",title:"你对甜味食物的态度更接近哪一种？",options:[{id:"a",text:"非常喜欢，甜点是一天中最期待的部分。"},{id:"b",text:"喜欢甜味，但更喜欢甜咸或酸甜结合。"},{id:"c",text:"偶尔吃一点，不喜欢太甜。"},{id:"d",text:"相比甜点，我更喜欢咸味小吃。"}]},
+{id:"q11",title:"当你发现一道菜非常好吃时，你通常会？",options:[{id:"a",text:"记住做法，想办法自己复刻。"},{id:"b",text:"研究它使用了什么食材和香料。"},{id:"c",text:"记住餐厅，下次还要再来。"},{id:"d",text:"立刻推荐给朋友，希望大家一起尝试。"}]},
+{id:"q12",title:"如果未来可以选择一种饮食生活方式，你更愿意过哪种生活？",options:[{id:"a",text:"每天都能吃到新鲜、简单、平衡的食物。"},{id:"b",text:"每顿饭都有丰富的味道和不同的惊喜。"},{id:"c",text:"重视传统、家庭和一起吃饭的仪式感。"},{id:"d",text:"不受规则限制，想吃什么就吃什么。"}]}
+],
+cuisines:[
+{id:"japanese",name:"日本料理",region:"东亚",traits:{spicy:34.9,sweet:41.2,sour:37.7,savory:87,richness:47.2,adventure:51.7},foods:["寿司","拉面","天妇罗","抹茶甜点"]},
+{id:"korean",name:"韩国料理",region:"东亚",traits:{spicy:51.8,sweet:43.1,sour:46,savory:80.2,richness:60.2,adventure:58.3},foods:["石锅拌饭","韩式烤肉","泡菜炖锅","海鲜煎饼"]},
+{id:"chinese",name:"中国料理",region:"东亚",traits:{spicy:46.6,sweet:43.1,sour:41.8,savory:87,richness:61.9,adventure:58.3},foods:["家常饺子","清蒸鱼","宫保鸡丁","菌菇汤"]},
+{id:"taiwanese",name:"台湾料理",region:"东亚",traits:{spicy:38.8,sweet:52.1,sour:40.5,savory:80.2,richness:60.2,adventure:58.3},foods:["卤肉饭","牛肉面","蚵仔煎","芋圆甜汤"]},
+{id:"thai",name:"泰国料理",region:"东南亚",traits:{spicy:53.1,sweet:50.3,sour:54.2,savory:73.4,richness:57,adventure:65},foods:["冬阴功汤","泰式炒河粉","青木瓜沙拉","芒果糯米饭"]},
+{id:"vietnamese",name:"越南料理",region:"东南亚",traits:{spicy:40.1,sweet:41.2,sour:48.7,savory:83.6,richness:47.2,adventure:60},foods:["越南河粉","越式法棍","鲜虾春卷","烤肉米粉"]},
+{id:"indonesian",name:"印尼料理",region:"东南亚",traits:{spicy:51.8,sweet:48.5,sour:41.8,savory:76.8,richness:66.8,adventure:65},foods:["印尼炒饭","沙爹串","仁当牛肉","加多加多沙拉"]},
+{id:"indian",name:"印度料理",region:"南亚",traits:{spicy:54.4,sweet:44.9,sour:41.8,savory:73.4,richness:68.4,adventure:66.7},foods:["香料炖豆","印度香饭","坦都里烤鸡","玛萨拉薄饼"]},
+{id:"italian",name:"意大利料理",region:"欧洲",traits:{spicy:36.2,sweet:43.1,sour:44.6,savory:83.6,richness:61.9,adventure:50},foods:["意大利面","玛格丽特披萨","蘑菇烩饭","提拉米苏"]},
+{id:"french",name:"法国料理",region:"欧洲",traits:{spicy:33.6,sweet:52.1,sour:41.8,savory:83.6,richness:66.8,adventure:55},foods:["红酒炖牛肉","法式洋葱汤","普罗旺斯炖菜","焦糖布丁"]},
+{id:"spanish",name:"西班牙料理",region:"欧洲",traits:{spicy:38.8,sweet:41.2,sour:41.8,savory:83.6,richness:61.9,adventure:58.3},foods:["西班牙海鲜饭","西班牙土豆蛋饼","蒜香虾","吉事果"]},
+{id:"greek",name:"希腊料理",region:"欧洲",traits:{spicy:33.6,sweet:39.4,sour:50.1,savory:80.2,richness:53.7,adventure:51.7},foods:["希腊沙拉","苏夫拉基烤串","茄子肉酱焗菜","酸奶黄瓜酱"]},
+{id:"german",name:"德国料理",region:"欧洲",traits:{spicy:33.6,sweet:43.1,sour:44.6,savory:80.2,richness:68.4,adventure:45},foods:["德式烤香肠","德式土豆沙拉","酸菜炖肉","苹果卷"]},
+{id:"british",name:"英国料理",region:"欧洲",traits:{spicy:33.6,sweet:50.3,sour:37.7,savory:76.8,richness:63.5,adventure:45},foods:["炸鱼薯条","周日烤肉","牧羊人派","司康"]},
+{id:"russian",name:"俄罗斯料理",region:"欧洲",traits:{spicy:33.6,sweet:41.2,sour:46,savory:80.2,richness:65.1,adventure:48.3},foods:["罗宋汤","俄式饺子","俄式薄饼","酸奶油蘑菇"]},
+{id:"american",name:"美国料理",region:"北美",traits:{spicy:40.1,sweet:55.7,sour:37.7,savory:73.4,richness:70,adventure:56.7},foods:["经典汉堡","烟熏烧烤","奶酪通心粉","苹果派"]},
+{id:"mexican",name:"墨西哥料理",region:"拉丁美洲",traits:{spicy:53.1,sweet:41.2,sour:51.5,savory:76.8,richness:61.9,adventure:66.7},foods:["墨西哥塔可","墨西哥粽","莫莱酱料理","牛油果酱"]},
+{id:"brazilian",name:"巴西料理",region:"拉丁美洲",traits:{spicy:41.4,sweet:48.5,sour:41.8,savory:80.2,richness:68.4,adventure:60},foods:["巴西黑豆炖肉","巴西烤肉","奶酪面包球","海鲜椰奶炖锅"]},
+{id:"peruvian",name:"秘鲁料理",region:"拉丁美洲",traits:{spicy:46.6,sweet:39.4,sour:55.6,savory:80.2,richness:53.7,adventure:68.3},foods:["酸橘汁腌鱼","秘鲁炒牛肉","土豆冷盘","藜麦汤"]},
+{id:"turkish",name:"土耳其料理",region:"中东",traits:{spicy:42.7,sweet:50.3,sour:43.2,savory:80.2,richness:65.1,adventure:56.7},foods:["土耳其烤肉","土耳其小饺","土耳其船形披萨","巴克拉瓦酥点"]},
+{id:"lebanese",name:"黎巴嫩料理",region:"中东",traits:{spicy:38.8,sweet:41.2,sour:51.5,savory:76.8,richness:53.7,adventure:60},foods:["鹰嘴豆泥","塔布勒沙拉","炸鹰嘴豆丸","芝麻香料薄饼"]},
+{id:"moroccan",name:"摩洛哥料理",region:"北非",traits:{spicy:45.3,sweet:55.7,sour:46,savory:73.4,richness:63.5,adventure:65},foods:["塔吉锅","库斯库斯","哈里拉汤","摩洛哥酥皮馅饼"]},
+{id:"ethiopian",name:"埃塞俄比亚料理",region:"非洲",traits:{spicy:53.1,sweet:35.8,sour:51.5,savory:76.8,richness:61.9,adventure:70},foods:["英吉拉薄饼","香料炖鸡","鹰嘴豆炖酱","香料扁豆"]},
+{id:"australian",name:"澳大利亚料理",region:"大洋洲",traits:{spicy:37.5,sweet:44.9,sour:44.6,savory:80.2,richness:52.1,adventure:65},foods:["牛油果吐司","烤海鲜","肉馅派","拉明顿蛋糕"]}
+]};
+const ROUTES=[
+{id:"japanese",name:"日本料理",n:998025,s:99.2,l:"adcadddccddd",p:{spicy:34.6,sweet:40,sour:38.8,savory:87.1,richness:48.3,adventure:52.5}},
+{id:"korean",name:"韩国料理",n:1120323,s:99.8,l:"babacddcabdc",p:{spicy:51.3,sweet:43.3,sour:46.7,savory:80.4,richness:60.8,adventure:58.8}},
+{id:"chinese",name:"中国料理",n:640102,s:98.8,l:"adcadbdadddc",p:{spicy:45.8,sweet:42.9,sour:42.5,savory:84.6,richness:62.1,adventure:58.8}},
+{id:"taiwanese",name:"台湾料理",n:955678,s:99.7,l:"ddcadcdbdada",p:{spicy:37.9,sweet:52.1,sour:40.8,savory:79.6,richness:59.6,adventure:58.8}},
+{id:"thai",name:"泰国料理",n:694256,s:99.4,l:"aabcadabdbdc",p:{spicy:52.9,sweet:49.2,sour:53.3,savory:73.3,richness:57.9,adventure:64.2}},
+{id:"vietnamese",name:"越南料理",n:485584,s:99.9,l:"daaaddacdbaa",p:{spicy:40,sweet:41.3,sour:48.8,savory:83.8,richness:46.7,adventure:60}},
+{id:"indonesian",name:"印尼料理",n:843928,s:99.6,l:"bacadadacaad",p:{spicy:50.8,sweet:47.9,sour:41.7,savory:76.3,richness:67.5,adventure:65}},
+{id:"indian",name:"印度料理",n:535945,s:99.8,l:"cadaaadcaaad",p:{spicy:54.2,sweet:45,sour:41.3,savory:74.2,richness:68.8,adventure:67.1}},
+{id:"italian",name:"意大利料理",n:1367903,s:99.9,l:"bcdbbddbbbca",p:{spicy:35.8,sweet:42.9,sour:44.6,savory:83.3,richness:62.1,adventure:50}},
+{id:"french",name:"法国料理",n:173118,s:99.9,l:"bccadbcbbaac",p:{spicy:33.3,sweet:52.5,sour:41.7,savory:83.8,richness:67.5,adventure:55}},
+{id:"spanish",name:"西班牙料理",n:1695756,s:99.9,l:"cccdbdcdadbc",p:{spicy:38.8,sweet:40.8,sour:41.3,savory:83.8,richness:62.1,adventure:58.3}},
+{id:"greek",name:"希腊料理",n:529463,s:97.6,l:"abbbaabdbcca",p:{spicy:35,sweet:42.1,sour:48.3,savory:80.4,richness:52.5,adventure:51.3}},
+{id:"german",name:"德国料理",n:126639,s:97.6,l:"bcdcdbbbabca",p:{spicy:34.2,sweet:45.4,sour:42.5,savory:81.3,richness:67.1,adventure:46.3}},
+{id:"british",name:"英国料理",n:637955,s:99.9,l:"badccccbbaca",p:{spicy:33.3,sweet:50.4,sour:37.5,savory:76.3,richness:63.8,adventure:45}},
+{id:"russian",name:"俄罗斯料理",n:11833,s:97.2,l:"bcdbbbadbbca",p:{spicy:34.6,sweet:44.2,sour:43.8,savory:81.3,richness:65.4,adventure:47.5}},
+{id:"american",name:"美国料理",n:184660,s:99.7,l:"daccdcddaadd",p:{spicy:40.4,sweet:55,sour:37.1,savory:72.5,richness:70,adventure:57.1}},
+{id:"mexican",name:"墨西哥料理",n:1042055,s:99.8,l:"acbcbdaadcbb",p:{spicy:52.5,sweet:42.1,sour:51.7,savory:76.7,richness:62.1,adventure:66.3}},
+{id:"brazilian",name:"巴西料理",n:926583,s:100,l:"ddbbdbddaaab",p:{spicy:41.3,sweet:48.3,sour:41.7,savory:80.4,richness:68.3,adventure:60}},
+{id:"peruvian",name:"秘鲁料理",n:212903,s:99.3,l:"cbabaabbacba",p:{spicy:46.7,sweet:40,sour:54.6,savory:80.8,richness:52.1,adventure:67.9}},
+{id:"turkish",name:"土耳其料理",n:1042008,s:99.8,l:"aacbdbbbdadc",p:{spicy:42.5,sweet:49.6,sour:42.5,savory:80,richness:64.6,adventure:56.7}},
+{id:"lebanese",name:"黎巴嫩料理",n:724765,s:98.6,l:"cbdbaaacbcca",p:{spicy:40,sweet:42.5,sour:50.8,savory:78.8,richness:54.6,adventure:59.6}},
+{id:"moroccan",name:"摩洛哥料理",n:1211752,s:99.8,l:"bdbdabcbcadd",p:{spicy:45.4,sweet:55.4,sour:46.3,savory:74.2,richness:64.2,adventure:65}},
+{id:"ethiopian",name:"埃塞俄比亚料理",n:91104,s:98.2,l:"ccacaaaaccbb",p:{spicy:52.9,sweet:38.8,sour:50.8,savory:77.5,richness:61.3,adventure:70.4}},
+{id:"australian",name:"澳大利亚料理",n:524878,s:99.8,l:"cdaddacacaba",p:{spicy:37.5,sweet:45.8,sour:45,savory:80.4,richness:52.1,adventure:64.6}}
+];
+const DIMS=[["spicy","辛辣"],["sweet","甜味"],["sour","酸味"],["savory","鲜味"],["richness","浓郁"],["adventure","探索欲"]];
+const SVGNS="http://www.w3.org/2000/svg";
+const el=(n,a={})=>{const e=document.createElementNS(SVGNS,n);for(const k in a)e.setAttribute(k,a[k]);return e;};
+const X=i=>110+i*200,Y=j=>110+j*150;
+const MW=2440,MH=660;
+const cuisineById=Object.fromEntries(DATA.cuisines.map(c=>[c.id,c]));
+const idRank={};[...DATA.cuisines].sort((a,b)=>a.id.localeCompare(b.id,"en")).forEach((c,i)=>idRank[c.id]=i);
+const routeIdxOf=r=>r.l.split("").map(ch=>ch.charCodeAt(0)-97);
+function dt2(prof,c){let v=0;DIMS.forEach(d=>{const a=Math.round(prof[d[0]]*10),b=Math.round(c.traits[d[0]]*10);v+=(a-b)*(a-b);});return v;}
+function scoreOf(dt){return Math.round(Math.max(0,Math.min(100,100*(1-dt/60000)))*10)/10;}
+function hslHex(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return Math.round(255*f(0))<<16|Math.round(255*f(8))<<8|Math.round(255*f(4));}
+
+/* ---------- non-canvas UI ---------- */
+const radar=document.getElementById("radar"),cx=180,cy=180,R=118;
+function pt(i,v){const a=-Math.PI/2+i*Math.PI/3;return[cx+Math.cos(a)*R*v/100,cy+Math.sin(a)*R*v/100];}
+[25,50,75,100].forEach(v=>radar.appendChild(el("polygon",{points:DIMS.map((_,i)=>pt(i,v).join(",")).join(" "),fill:"none",stroke:"#ded5c7"})));
+DIMS.forEach((d,i)=>{const[x,y]=pt(i,100);radar.appendChild(el("line",{x1:cx,y1:cy,x2:x,y2:y,stroke:"#ded5c7"}));const[lx,ly]=pt(i,124);const t=el("text",{x:lx,y:ly+4,fill:"#6b7280","font-size":12,"text-anchor":"middle"});t.textContent=d[1];radar.appendChild(t);});
+let dynPolys=[];
+function drawPoly(obj,stroke,fill,dash){const p=el("polygon",{points:DIMS.map((d,i)=>pt(i,obj[d[0]]).join(",")).join(" "),fill,stroke,"stroke-width":2.4,"stroke-dasharray":dash||""});radar.appendChild(p);dynPolys.push(p);}
+const body=document.getElementById("routeBody");
+ROUTES.forEach((r,i)=>{const c=cuisineById[r.id];const bars=DIMS.map(d=>`<i style="height:${Math.max(4,c.traits[d[0]]*.2)}px" title="${d[1]} ${c.traits[d[0]]}"></i>`).join("");const tr=document.createElement("tr");tr.dataset.idx=i;tr.innerHTML=`<td class="cname">${c.name}</td><td class="region">${c.region}</td><td class="code-cell">${r.l.toUpperCase()}</td><td class="cnt">${r.n.toLocaleString()}</td><td><div class="mini">${bars}</div></td><td class="foods">${c.foods.join(" · ")}</td>`;tr.addEventListener("click",()=>{applyRoute(i);if(viz){viz.mode("single");viz.focus(i);}document.getElementById("flow").scrollIntoView({behavior:"smooth",block:"start"});});body.appendChild(tr);});
+const sel=document.getElementById("cuisineSelect");
+ROUTES.forEach((r,i)=>{const o=document.createElement("option");o.value=i;o.textContent=`${String(i+1).padStart(2,"0")} · ${r.name}`;sel.appendChild(o);});
+sel.addEventListener("change",()=>applyRoute(Number(sel.value)));
+
+let currentIdx=17,viz=null;
+function isWin(qi,ji){const r=ROUTES[currentIdx];return r.l.charCodeAt(qi)-97===ji;}
+function applyRoute(idx){
+  currentIdx=idx;const r=ROUTES[idx],c=cuisineById[r.id];
+  sel.value=idx;document.getElementById("routeCode").textContent=r.l.toUpperCase();
+  document.getElementById("routeCount").textContent=r.n.toLocaleString();
+  document.getElementById("legendName").textContent=c.name;document.getElementById("radarTarget").textContent=c.name;
+  dynPolys.forEach(p=>p.remove());dynPolys=[];
+  drawPoly(c.traits,"#b7791f","rgba(183,121,31,.08)","6 5");drawPoly(r.p,"#e8603c","rgba(232,96,60,.16)");
+  document.getElementById("traitList").innerHTML=DIMS.map(d=>`<div class="trait">${d[1]}<b>${r.p[d[0]].toFixed(1)}</b><div class="bar"><i style="width:${r.p[d[0]]}%"></i></div></div>`).join("");
+  const ranked=DATA.cuisines.map(x=>({c:x,dt:dt2(r.p,x)})).sort((a,b)=>a.dt-b.dt||idRank[a.c.id]-idRank[b.c.id]).slice(0,5);
+  document.getElementById("top5").innerHTML=ranked.map((x,i)=>`<div class="rank ${i===0?"first":""}"><span class="no">${String(i+1).padStart(2,"0")}</span><div class="nm">${x.c.name}${i===0?"<small>本命 · 当前路线</small>":""}</div></div>`).join("");
+  document.getElementById("callout2").innerHTML=`<b>本路线人格：</b>「${personality(r.p)}」 · 该菜系共有 <b>${r.n.toLocaleString()}</b> 种组合能让它成为本命，表中这条是其中匹配分最高的一条。`;
+  document.querySelectorAll("#routeBody tr").forEach(tr=>tr.classList.toggle("active",Number(tr.dataset.idx)===idx));
+  if(viz)viz.apply(idx);
+}
+function personality(p){if(p.adventure>=67&&p.spicy>=48)return"风味探险家";if(p.sweet>=50)return"甜味灵魂";if(p.sour>=50)return"清新灵感家";if(p.richness<=54&&p.savory>=81)return"纯粹品味家";if(p.spicy>=49)return"辛香猎人";if(p.richness>=66)return"美食享乐家";if(p.adventure>=64.5)return"自由搭配家";if(p.adventure<=50.5)return"温暖治愈家";if(p.savory>=82.5)return"鲜味收藏家";return"自在平衡家";}
+const tip=document.getElementById("tip");
+function moveTip(e){tip.style.left=Math.min(window.innerWidth-310,e.clientX+16)+"px";tip.style.top=Math.min(window.innerHeight-110,e.clientY+16)+"px";}
+applyRoute(17);
+
+/* ---------- PixiJS canvas ---------- */
+(async function(){
+  const host=document.getElementById("pixiHost");
+  if(!window.PIXI){host.innerHTML='<div style="padding:40px;color:#6b7280">画布库加载失败，请检查网络或 pixi.min.js 文件。</div>';return;}
+  const app=new PIXI.Application();
+  await app.init({width:Math.max(600,host.clientWidth),height:host.clientHeight,backgroundAlpha:0,antialias:true,resolution:Math.min(2,window.devicePixelRatio||1),autoDensity:true});
+  host.insertBefore(app.canvas,host.firstChild);
+  app.canvas.style.width="100%";app.canvas.style.height="100%";
+  const world=new PIXI.Container();app.stage.addChild(world);
+
+  const mesh=new PIXI.Graphics();
+  for(let i=0;i<11;i++){const x1=X(i)+26,x2=X(i+1)-26,dx=(x2-x1)*.55;for(let a=0;a<4;a++)for(let b=0;b<4;b++){mesh.moveTo(x1,Y(a)).bezierCurveTo(x1+dx,Y(a),x2-dx,Y(b),x2,Y(b)).stroke({width:1,color:0x9aa6b5,alpha:.34});}}
+  world.addChild(mesh);
+
+  const bez=(p0,p1,p2,p3,t)=>{const u=1-t;return{x:u*u*u*p0.x+3*u*u*t*p1.x+3*u*t*t*p2.x+t*t*t*p3.x,y:u*u*u*p0.y+3*u*u*t*p1.y+3*u*t*t*p2.y+t*t*t*p3.y};};
+  const routePts=ROUTES.map(r=>{const idx=routeIdxOf(r),pts=[];for(let s=0;s<11;s++){const x1=X(s)+26,x2=X(s+1)-26,y1=Y(idx[s]),y2=Y(idx[s+1]),dx=(x2-x1)*.55;const p0={x:x1,y:y1},p1={x:x1+dx,y:y1},p2={x:x2-dx,y:y2},p3={x:x2,y:y2};for(let k=0;k<36;k++)pts.push(bez(p0,p1,p2,p3,k/35));}return pts;});
+  const colors=ROUTES.map((_,i)=>hslHex((i*137.508+8)%360,72,50));
+  const routeGs=ROUTES.map(()=>{const g=new PIXI.Graphics();world.addChild(g);return g;});
+  let mode="all";
+  function redrawRoutes(){routeGs.forEach((g,i)=>{g.clear();const idx=routeIdxOf(ROUTES[i]);const on=i===currentIdx;if(mode==="single"&&!on)return;for(let s=0;s<11;s++){const x1=X(s)+26,x2=X(s+1)-26,y1=Y(idx[s]),y2=Y(idx[s+1]),dx=(x2-x1)*.55;g.moveTo(x1,y1).bezierCurveTo(x1+dx,y1,x2-dx,y2,x2,y2).stroke({width:on?3.8:1.5,color:on?0xe8603c:colors[i],alpha:on?.95:(mode==="all"?.38:0)});}});}
+  redrawRoutes();
+
+  const nodeGs=[];
+  DATA.questions.forEach((q,i)=>{const h=new PIXI.Text({text:"Q"+String(i+1).padStart(2,"0"),style:{fontFamily:"Arial",fontSize:12,fill:0x7b8797,letterSpacing:2}});h.position.set(X(i)-h.width/2,32);world.addChild(h);q.options.forEach((o,j)=>{const g=new PIXI.Graphics();g.position.set(X(i),Y(j));world.addChild(g);nodeGs.push(g);const t=new PIXI.Text({text:o.id.toUpperCase(),style:{fontFamily:"Arial",fontSize:13,fill:0x5b6777,fontWeight:"700"}});t.anchor.set(.5);t.position.set(X(i),Y(j)+1);world.addChild(t);});});
+  function redrawNodes(){nodeGs.forEach((g,k)=>{const i=Math.floor(k/4),j=k%4,on=isWin(i,j);g.clear().circle(0,0,26).fill({color:on?0xe8603c:0xffffff,alpha:on?.16:1}).stroke({width:on?2.5:1.5,color:on?0xe8603c:0xb9c4d2,alpha:on?1:.95});});}
+  redrawNodes();
+
+  const particles=ROUTES.map((r,i)=>{const c=new PIXI.Container();const glow=new PIXI.Graphics().circle(0,0,11).fill({color:colors[i],alpha:.22});const core=new PIXI.Graphics().circle(0,0,4.2).fill({color:colors[i],alpha:1});const shine=new PIXI.Graphics().circle(0,0,1.6).fill({color:0xffffff,alpha:.9});c.addChild(glow,core,shine);world.addChild(c);return{c,progress:i/ROUTES.length,speed:0.000115+(i%7)*0.000012,baseSpeed:0.000115+(i%7)*0.000012};});
+
+  const minScale=.18;
+  function fit(){const s=Math.min(app.screen.width/(MW+80),app.screen.height/(MH+80));return{scale:s,x:(app.screen.width-MW*s)/2,y:(app.screen.height-MH*s)/2};}
+  let camA=null;
+  function animateCam(target,dur=900){camA={from:{s:world.scale.x,x:world.x,y:world.y},to:target,t0:performance.now(),dur};}
+  function focus(idx){const pts=routePts[idx];let minX=1e9,maxX=-1e9,minY=1e9,maxY=-1e9;pts.forEach(p=>{minX=Math.min(minX,p.x);maxX=Math.max(maxX,p.x);minY=Math.min(minY,p.y);maxY=Math.max(maxY,p.y);});const w=maxX-minX,h=maxY-minY;const narrow=app.screen.width<700;const s=Math.min(app.screen.width/(w+(narrow?120:260)),app.screen.height/(h+(narrow?150:220)),narrow?1.6:1.85);const ccx=(minX+maxX)/2,ccy=(minY+maxY)/2;animateCam({scale:s,x:app.screen.width/2-ccx*s,y:app.screen.height/2-ccy*s},1000);}
+  function setCamNow(c){world.scale.set(c.scale);world.position.set(c.x,c.y);}
+  setCamNow(fit());
+
+  let autoTimer=null,cycleDone=null;
+  function replay(){particles.forEach(p=>p.progress=Math.random()*.12);if(mode==="all"){setCamNow(fit());clearTimeout(autoTimer);autoTimer=setTimeout(()=>focus(currentIdx),app.screen.width<700?3200:6200);}else{focus(currentIdx);}}
+  app.ticker.add(t=>{
+    const dt=Math.min(60,t.deltaMS);
+    particles.forEach((p,i)=>{
+      if(mode==="single"&&i!==currentIdx){p.c.visible=false;return;}
+      p.c.visible=true;
+      const before=p.progress;
+      p.progress=(before+dt*p.speed)%1;
+      if(cycleDone&&i===currentIdx&&p.progress<before){const done=cycleDone;cycleDone=null;done();}
+      const pts=routePts[i],f=p.progress*(pts.length-1),k=Math.floor(f),a=pts[k],b=pts[Math.min(k+1,pts.length-1)],u=f-k;
+      p.c.position.set(a.x+(b.x-a.x)*u,a.y+(b.y-a.y)*u);
+    });
+    if(camA){const k=Math.min(1,(performance.now()-camA.t0)/camA.dur),e=1-Math.pow(1-k,3),f=camA.from,to=camA.to;world.scale.set(f.s+(to.scale-f.s)*e);world.position.set(f.x+(to.x-f.x)*e,f.y+(to.y-f.y)*e);if(k>=1)camA=null;}
+  });
+  replay();
+
+  function local(e){const r=app.canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*app.screen.width/r.width,y:(e.clientY-r.top)*app.screen.height/r.height};}
+  host.addEventListener("wheel",e=>{e.preventDefault();const p=local(e),before={x:(p.x-world.x)/world.scale.x,y:(p.y-world.y)/world.scale.y};const s=Math.max(minScale,Math.min(3,world.scale.x*(e.deltaY<0?1.12:1/1.12)));world.scale.set(s);world.position.set(p.x-before.x*s,p.y-before.y*s);},{passive:false});
+  let drag=null;
+  host.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,px:world.x,py:world.y};app.canvas.setPointerCapture?.(e.pointerId);});
+  host.addEventListener("pointermove",e=>{if(drag){world.position.set(drag.px+e.clientX-drag.x,drag.py+e.clientY-drag.y);tip.classList.remove("show");return;}const p=local(e),wx=(p.x-world.x)/world.scale.x,wy=(p.y-world.y)/world.scale.y;let best=null,bd=1e9;for(let i=0;i<48;i++){const q=Math.floor(i/4),j=i%4,d=(wx-X(q))**2+(wy-Y(j))**2;if(d<bd){bd=d;best=i;}}if(best&&bd<34*34){const q=Math.floor(best/4),j=best%4,question=DATA.questions[q],opt=question.options[j];tip.innerHTML=`<div class="t">Q${q+1} · ${opt.id.toUpperCase()} · 当前路线${isWin(q,j)?"✓":"✗"}</div>${opt.text}`;tip.classList.add("show");moveTip(e);}else tip.classList.remove("show");});
+  host.addEventListener("pointerup",()=>drag=null);host.addEventListener("pointerleave",()=>{drag=null;tip.classList.remove("show");});
+  window.addEventListener("resize",()=>{const w=Math.max(600,host.clientWidth);app.renderer.resize(w,host.clientHeight);if(mode==="all")setCamNow(fit());});
+
+  viz={
+    apply(){redrawRoutes();redrawNodes();if(mode==="single")focus(currentIdx);},
+    mode(m){mode=m;document.getElementById("allBtn").classList.toggle("on",m==="all");document.getElementById("singleBtn").classList.toggle("on",m==="single");redrawRoutes();replay();},
+    focus,
+    reset(){setCamNow(fit());},
+    replay,
+    setCycleSpeed(fast){particles.forEach(p=>p.speed=fast?p.baseSpeed*4.5:p.baseSpeed);},
+    playOne(idx){applyRoute(idx);focus(idx);particles[idx].progress=0;return new Promise(res=>{cycleDone=res;});},
+    stopCycle(){if(cycleDone){const done=cycleDone;cycleDone=null;done();}}
+  };
+  redrawRoutes();redrawNodes();
+})();
+
+document.getElementById("allBtn").addEventListener("click",()=>{if(viz)viz.mode("all");});
+document.getElementById("singleBtn").addEventListener("click",()=>{if(viz)viz.mode("single");});
+document.getElementById("focusBtn").addEventListener("click",()=>{if(viz)viz.focus(currentIdx);});
+document.getElementById("resetBtn").addEventListener("click",()=>{if(viz)viz.reset();});
+document.getElementById("replayBtn").addEventListener("click",()=>{if(viz)viz.replay();});
+let cycling=false;
+const cycleBtn=document.getElementById("cycleBtn");
+cycleBtn.addEventListener("click",async()=>{
+  if(!viz)return;
+  if(cycling){cycling=false;viz.stopCycle();viz.setCycleSpeed(false);cycleBtn.textContent="⟳ 轮播 24 条";return;}
+  cycling=true;cycleBtn.textContent="⏹ 停止轮播";
+  viz.mode("single");viz.setCycleSpeed(true);
+  for(let i=0;i<ROUTES.length&&cycling;i++){
+    await viz.playOne(i);
+    if(cycling)await new Promise(r=>setTimeout(r,180));
+  }
+  viz.setCycleSpeed(false);
+  cycling=false;cycleBtn.textContent="⟳ 轮播 24 条";
+});
+</script>
+</body>
+</html>
